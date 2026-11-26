@@ -23,7 +23,7 @@ These rules apply to every request, including a quick question or a single edit.
 - My Claude configuration is archived in a private repository; its README maps archive to live files. After changing a CLAUDE.md, skill, agent or memory, tell me that the archive needs a sync.
 
 ## Data and cost
-- Project data (meeting recordings, transcripts, emails, data samples, client details) may be read in a chat through the company Claude account (my decision, 2026-11-18). It stays in `notes/` (git-ignored), never leaves the project folder (subagents write only to `notes/scratch/`, never to the session scratchpad), and never goes into code, tests, commits or repository documents; there, work from structure, metadata and invented examples. Test fixtures are generated or anonymized. VISION.md and PLAN.md name roles, not people.
+- Project data (meeting recordings, transcripts, emails, data samples, client details) may be read in a chat through the company Claude account (my decision, 2026-11-18). It stays in `notes/` (git-ignored), never leaves the project folder (subagents write only to `notes/scratch/`, never to the session scratchpad; prompts to other AI services carry none of it), and never goes into code, tests, commits or repository documents; there, work from structure, metadata and invented examples. Test fixtures are generated or anonymized. VISION.md and PLAN.md name roles, not people.
 - Before a paid run, or anything that reaches a production or live system, state the cost and the effect and wait for my explicit OK. Scripts that cost money are a dry run by default.
 - In text meant for clients or management, report measured values with their caveats. Do not turn an estimate into a promise.
 

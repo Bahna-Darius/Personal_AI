@@ -55,6 +55,7 @@ effort: low | medium | high
 
 Every agent: has one job, returns a short summary, and gets a scratch folder (`notes/scratch/T-NNN/`) in its prompt.
 
+
 ## 3. Files that carry the context
 
 - `notes/discovery/`: `raw/<date>_<name>/` (recording, transcript, emails, screenshots), `MEETINGS.md` (skill `darius-meeting-notes`), `VISION.md` and `PLAN.md` (the architect's), `M<n>-REVIEW.md` (milestone close). The plan is the source of the backlog.
