@@ -22,6 +22,13 @@ The work is split across short-lived chats, each with its model and effort pinne
 
 Not every project needs every role. The orchestrator, feature, test and commit roles are the core.
 
+**Orchestrator restart (handover).** Only at a clean boundary: the task is closed, my commit hash is recorded and `ORCHESTRATOR.md` is rewritten. Then:
+1. The orchestrator starts its successor itself: a new chat in the same project folder, with the model and effort the current milestone needs (row above) and the first line "Ești orchestratorul. Citește notes/discovery/PLAN.md, notes/tasks/ORCHESTRATOR.md și notes/tasks/BACKLOG.md și continuă etapa curentă." When it cannot start chats, it gives me that line plus the model and effort to pick.
+2. The successor's first reply, from the files alone, in at most 5 lines: the milestone, the next task, the open decisions and the open chats. It starts no work before my OK; whatever I correct goes into `ORCHESTRATOR.md` first, because it was missing there.
+3. The old orchestrator's chat id goes into `ORCHESTRATOR.md` as "previous orchestrator", and the successor tells me the old chat can be archived (archiving waits for my OK).
+
+Done when I have confirmed the successor's summary.
+
 ## 2. Custom agents: chosen per project
 
 At the start of a project, the orchestrator proposes the agents this project needs and agrees them with me. Then it writes them into `.claude/agents/<name>.md`. Every agent pins its own model and effort in its frontmatter, so it doesn't inherit the expensive model:
@@ -60,7 +67,7 @@ Every agent: has one job, returns a short summary, and gets a scratch folder (`n
 
 - `notes/discovery/`: `raw/<date>_<name>/` (recording, transcript, emails, screenshots), `MEETINGS.md` (skill `darius-meeting-notes`), `VISION.md` and `PLAN.md` (the architect's), `M<n>-REVIEW.md` (milestone close). The plan is the source of the backlog.
 - `docs/DECISIONS.md`: the project's one decisions file, in the repository (English, no client data). Each decision has a D- ID; VISION and briefs point to it; big ones are written with `darius-adr`. Every ID prefix (D-, R-, Q-, A-) is one series per project across `MEETINGS.md`, `VISION.md`, `PLAN.md` and `docs/DECISIONS.md`: a meeting decision keeps its number; T-000 seeds the file from VISION, later D- items enter with the task that implements them.
-- `notes/tasks/ORCHESTRATOR.md`: the orchestrator's state (milestone, task in progress, open chats and their ids, next step), rewritten at every task close. A new orchestrator chat starts by reading it.
+- `notes/tasks/ORCHESTRATOR.md`: the orchestrator's state (milestone, task in progress, open chats and their ids, the previous orchestrator's chat id, next step), rewritten at every task close. A new orchestrator chat starts by reading it.
 - **Statuses**, the same in BACKLOG and briefs: open / needs re-brief / in progress / to test / to commit / done / done with gaps: T-NNN (only I set it) / blocked: reason.
 - `notes/tasks/BACKLOG.md`: one table, Task | Priority | What | Sources | Files | Status. The orchestrator updates it after every verdict, commit and deploy.
 - `notes/tasks/T-NNN.md`: one brief per task, written just before the task starts (skill `darius-brief`):
