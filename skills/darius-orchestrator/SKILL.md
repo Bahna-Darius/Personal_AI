@@ -23,11 +23,12 @@ The work is split across short-lived chats, each with its model and effort pinne
 Not every project needs every role. The orchestrator, feature, test and commit roles are the core.
 
 **Orchestrator restart (handover).** Only at a clean boundary: the task is closed, my commit hash is recorded and `ORCHESTRATOR.md` is rewritten. Then:
-1. The orchestrator starts its successor itself: a new chat in the same project folder, with the model and effort the current milestone needs (row above) and the first line "Ești orchestratorul. Citește notes/discovery/PLAN.md, notes/tasks/ORCHESTRATOR.md și notes/tasks/BACKLOG.md și continuă etapa curentă." When it cannot start chats, it gives me that line plus the model and effort to pick.
-2. The successor's first reply, from the files alone, in at most 5 lines: the milestone, the next task, the open decisions and the open chats. It starts no work before my OK; whatever I correct goes into `ORCHESTRATOR.md` first, because it was missing there.
-3. The old orchestrator's chat id goes into `ORCHESTRATOR.md` as "previous orchestrator", and the successor tells me the old chat can be archived (archiving waits for my OK).
+1. The old orchestrator writes its own chat id into `ORCHESTRATOR.md` as "previous orchestrator" and starts its successor itself: a new chat in the same project folder, with the model and effort the current milestone needs (row above) and the first line "Ești orchestratorul. Citește notes/discovery/PLAN.md, notes/tasks/ORCHESTRATOR.md și notes/tasks/BACKLOG.md și continuă etapa curentă." When it cannot start chats, it gives me that line plus the model and effort to pick.
+2. The successor reads only the files and sends the previous orchestrator (and me) a summary of at most 5 lines: the milestone, the next task, the open decisions and the open chats. It starts no work yet.
+3. The old orchestrator checks that summary against what it knows. Anything missing or wrong goes into `ORCHESTRATOR.md` first, and the successor reads it again and resends its summary; after a second mismatch both stop and ask me. When the summary matches, the old orchestrator replies "confirmed" and tells me so in one line.
+4. On "confirmed", the successor archives the old chat and continues the milestone. I see both summaries and can step in at any point.
 
-Done when I have confirmed the successor's summary.
+Done when the old orchestrator has confirmed the successor's summary and the old chat is archived.
 
 ## 2. Custom agents: chosen per project
 
