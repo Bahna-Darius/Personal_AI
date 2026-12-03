@@ -81,6 +81,10 @@ IDs (D- decisions, R- requirements, Q- questions, A- actions) are one series per
 
 Measured over 30 days of real use: long sessions re-reading their own history are the main cost; whole-file reads and shell dumps come next; test output is under 3 %. Hence: chats live for one task (the orchestrator for one milestone), large files are read by range, tests run inside subagents with only the last lines returned, and the model is never switched in the middle of a task.
 
+## Archive and backups
+
+The live configuration is synced to a private archive after every change; a change counts as finished only when the sync has pushed both copies: the full archive to the work account and this company-free copy to the personal account. Project `notes/` folders hold project data, so they never go to Git: they are copied to the employer's cloud storage at each sync and at every milestone close.
+
 ## How it was tested
 
 Two end-to-end runs on an invented project (an invoice-triage proof of concept with planted traps: a meeting-versus-e-mail contradiction, an unreadable e-mail file, an unwatched recording, a credit note, a duplicate, a missing due date). The first run found 39 problems that collapsed into 9 root causes; after the fixes, the second run passed 7 of 9 checks, one partly failed and one could not be exercised, and its owner stops dropped from 22 to 12 (the second run had one stage fewer). Five further small fixes followed and have not been re-tested yet.
