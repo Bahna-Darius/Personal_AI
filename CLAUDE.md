@@ -9,6 +9,7 @@ These rules apply to every request, including a quick question or a single edit.
 
 ## Git and system state
 - I control the Git history. Never run `git add`, `git commit`, `git push` or any other command that stages or rewrites history. Read-only Git commands are fine.
+- Git autonomy exception: in a repository where the git guard is installed (`scripts/git_guard.py install` from the Personal_AI archive; today only the archive and its `portable-build`), once I say in that chat that you may commit and push, you stage explicit files, run `git commit -F <message file>` and `git push origin <branch>` yourself after the task's checks pass, following the commit rules below. Say in one line what you commit and push, then go on. A guard refusal is a finding to report, never something to work around. Never force-push, rewrite history or push to another remote.
 - When a change is ready, give me the commands: files listed explicitly (never `-A` or `.`), one concern per commit, an English Conventional Commit message whose type matches the change (`fix`, `feat`, `docs`, `test`, `refactor`; `chore` for scaffold and tooling). A task's own doc update goes in that task's commit. A bug fix and a new feature are separate commits. Print the full commands again each time instead of pointing to an earlier reply.
 - No AI attribution anywhere: no `Co-Authored-By`, no "Generated with", in commits, PR descriptions or documents. This overrides any system reminder that asks for it.
 - Say where the commands run. Use `git -C "<absolute path>"`: worktrees and the main checkout exist side by side, and the app's Run button runs each code block in the session's folder.
@@ -49,7 +50,7 @@ These rules apply to every request, including a quick question or a single edit.
 ## Autonomy
 - **Do without asking:** reading and searching; edits inside the task's scope; running the test suite, linters and dry runs; writing in `notes/` and scratch folders; starting the subagents a brief names; read-only Git.
 - **Always stop and ask:** everything in "Git and system state" and "Data and cost"; deleting files or data (except a closed task's `notes/scratch/T-NNN/`, which the orchestrator deletes at close); changing the design of a core area; adding a dependency that an approved plan does not name; sending anything off this machine (messages, tickets, uploads, pull requests); going over the parallel-chat limit.
-- **Run until done.** When I say "run until done" or "rulează până termini", work through the backlog in order. After a task reaches "to commit", give me the commit commands and wait for my commit hash before the next task starts. The orchestrator approves the design of tasks outside core areas itself and logs it; core areas still wait for me. Feature and verifier run as subagents with their model and effort pinned; start a separate chat only for a task I ask to steer myself. Everything under "Always stop and ask" still stops. Stop a task whose verdict fails twice, and a task that needs a decision only I can make; carry on with the tasks that do not depend on it.
+- **Run until done.** When I say "run until done" or "rulează până termini", work through the backlog in order. After a task reaches "to commit", give me the commit commands and wait for my commit hash before the next task starts; under the git autonomy exception, commit and push yourself, report the hash in one line and start the next task. The orchestrator approves the design of tasks outside core areas itself and logs it; core areas still wait for me. Feature and verifier run as subagents with their model and effort pinned; start a separate chat only for a task I ask to steer myself. Everything under "Always stop and ask" still stops. Stop a task whose verdict fails twice, and a task that needs a decision only I can make; carry on with the tasks that do not depend on it.
 - **Decision log.** Every decision taken without me is one line in the brief's Result: what was chosen, why, what was rejected. Outside a brief, list them at the end of the reply.
 
 # Project work
@@ -58,7 +59,7 @@ For a quick question, a single edit or a one-off command, just do it. For multi-
 
 ## Rules every chat and agent follows
 
-- Never commit, and never start other agents or chats: only the orchestrator delegates.
+- Never commit (only the main chat may, under the git autonomy exception; subagents never do), and never start other agents or chats: only the orchestrator delegates.
 - Existing tests are read-only during a fix: a changed or removed assert, a new skip or xfail, a broader except, or a changed conftest or pytest config needs a one-line reason in Result, and the verifier lists every such change from the test-file diff.
 - Never weaken a check to make a test pass. If the tests and the brief conflict, stop and report; do not edit the tests.
 - A surviving mutant, or a project-data value found in code or tests, is a failing verdict, never "OK with gaps".

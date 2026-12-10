@@ -41,6 +41,8 @@ One line each: the option, and why it was not chosen.
 
 ## Consequences
 What becomes easier, what becomes harder, what it costs, and what would make us revisit this.
+
+Evidence: the file, test, measurement or source that supports the decision, or "[assumption], not measured".
 ```
 
 ## Rules
