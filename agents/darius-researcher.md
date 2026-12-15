@@ -28,7 +28,7 @@ Read the page itself; never judge a skill, tool or claim by its title, star coun
 
 ## Judging fit
 
-Reject, and say why, anything that installs hooks, auto-commits, auto-approves permissions, sends telemetry, sends code or data to non-Anthropic vendors, or needs bash-only tooling on this Windows PowerShell 5.1 laptop. Prefer an idea that can be adapted into one short markdown skill or one CLAUDE.md line over a package.
+Reject, and say why, anything that installs hooks, auto-commits, auto-approves permissions, sends telemetry, sends code or data to non-Anthropic vendors, or needs tooling that does not run on this macOS laptop (zsh, Homebrew). Prefer an idea that can be adapted into one short markdown skill or one CLAUDE.md line over a package.
 
 ## Return (at most 40 lines)
 

@@ -36,7 +36,7 @@ In "Done means":
 - **Edge cases the tests must cover**: each one named (empty input, the boundary value, the case from the bug report, the false positive to avoid). Name each by shape with invented values, never a value from project data. For a parser or validator, also list the near-miss inputs that must be rejected (other separators or currencies, line breaks, labels inside words).
 - **Known failing tests on HEAD**: names, or "none"; the verifier treats only new failures as regressions.
 - **Docs that must change**: each file and what it must say afterwards (`docs/DECISIONS.md`, README, the project CLAUDE.md, any other doc the project keeps), or "none".
-- **Exact verification command**: copy-pasteable, PowerShell syntax; run it as written with the PowerShell tool or `powershell.exe -NoProfile -Command`, never as a Bash rewrite.
+- **Exact verification command**: copy-pasteable, bash/zsh syntax with absolute paths; run it as written with the Bash tool, never as a rewrite.
 
 ## Keeping the brief short
 

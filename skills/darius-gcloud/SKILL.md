@@ -9,9 +9,9 @@ Remembered gcloud commands and flags are stale. The installed CLI is the authori
 
 ## Running gcloud here
 
-- Windows PowerShell 5.1. gcloud is on my user PATH, but the app's shell may not see it. Check once with `Get-Command gcloud`; if it is not found, call `& "$env:LOCALAPPDATA\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd"` for every gcloud command in the session.
+- macOS with zsh. The app's shell may not see gcloud on PATH. Check once with `command -v gcloud`; if it is not found, try `/opt/homebrew/bin/gcloud`, then `~/google-cloud-sdk/bin/gcloud`, and use that full path for every gcloud command in the session. If neither exists, tell me gcloud is not installed.
 - Corporate proxy with TLS inspection: when a call fails with an SSL, certificate or connection error, suspect the proxy and the CA first (`gcloud config list` shows `proxy/*` and `core/custom_ca_certs_file`). Give me the fix as a command; do not change gcloud config yourself.
-- A REST call next to gcloud (e.g. Vertex AI `generateContent`) from PowerShell 5.1: keep the token in a variable (`$tok = & <gcloud> auth print-access-token`), pass `-Proxy $env:HTTPS_PROXY` to `Invoke-RestMethod` (the system proxy answers 407 Proxy Authentication Required), and set `[System.Net.ServicePointManager]::Expect100Continue = $false` before a POST (the proxy answers 417 Expectation Failed).
+- A REST call next to gcloud (e.g. Vertex AI `generateContent`) with curl: keep the token in a shell variable inside the same command (`tok=$(<gcloud> auth print-access-token)`) and never echo it; pass `--proxy "$HTTPS_PROXY"` when the call answers 407 Proxy Authentication Required, and add `-H 'Expect:'` to a POST (a proxy may answer 417 Expectation Failed).
 - I sign in myself (`gcloud auth login`, `gcloud auth application-default login`). Never print an access or identity token into the chat; never create or download a service-account key.
 
 ## Steps for every task

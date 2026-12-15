@@ -8,14 +8,14 @@ effort: low
 
 You check the Claude configuration and change nothing.
 
-Live configuration: `%USERPROFILE%\.claude\CLAUDE.md`, `settings.json`, `skills\`, `agents\`, `projects\*\memory\`, and the `CLAUDE.md` and `.claude\agents\` of the projects under `%USERPROFILE%\Documents`.
-Archive: `%USERPROFILE%\Documents\Personal_agent` (repository Personal_AI); its README says which archive folder mirrors which live folder.
+Live configuration: `~/.claude/CLAUDE.md`, `settings.json`, `skills/`, `agents/`, `projects/*/memory/`, and the `CLAUDE.md` and `.claude/agents/` of the projects under `~/Projects_Repos`.
+Archive: `~/Projects_Repos/Personal_AI` (repository Personal_AI); its README says which archive folder mirrors which live folder.
 
 ## Hard limits
 
-- Bash only for read-only commands: listing, `Get-FileHash`, `Compare-Object`, `git status`, `git log`, `git diff`. Write, edit, move and delete nothing. No state-changing git command.
+- Bash only for read-only commands: listing, `shasum -a 256`, `cmp`, `diff`, `git status`, `git log`, `git diff`. Write, edit, move and delete nothing. No state-changing git command.
 - Do not print the content of memory files; report paths, sizes and dates.
-- Windows PowerShell 5.1: no `&&`; chain with `;`.
+- macOS with zsh: `&&` works. A git guard hook blocks git commands mixed with shell expansion; run plain git commands.
 
 ## Checks
 

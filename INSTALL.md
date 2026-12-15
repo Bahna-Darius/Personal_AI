@@ -4,17 +4,23 @@ Requirements: Claude Code (CLI or desktop app) and Git. Nothing else is installe
 
 ## 1. Copy the files
 
-`%USERPROFILE%` is your user folder on Windows (`~` on macOS and Linux).
+`~` is your user folder on macOS and Linux (`%USERPROFILE%` on Windows).
 
 | From this repository | To |
 |---|---|
-| `CLAUDE.md` | `%USERPROFILE%\.claude\CLAUDE.md` |
-| `skills\<name>\` (each folder) | `%USERPROFILE%\.claude\skills\<name>\` |
-| `agents\<name>.md` | `%USERPROFILE%\.claude\agents\<name>.md` |
+| `CLAUDE.md` | `~/.claude/CLAUDE.md` |
+| `skills/<name>/` (each folder) | `~/.claude/skills/<name>/` |
+| `agents/<name>.md` | `~/.claude/agents/<name>.md` |
 
 If a `CLAUDE.md` already exists there, compare the two first and merge by hand.
 
-Windows PowerShell, from the folder where this repository is cloned:
+macOS or Linux, from the folder where this repository is cloned (`-i` asks before overwriting a file):
+
+```sh
+mkdir -p ~/.claude/skills ~/.claude/agents && cp -i CLAUDE.md ~/.claude/CLAUDE.md && cp -pR skills/. ~/.claude/skills/ && cp -p agents/*.md ~/.claude/agents/
+```
+
+On Windows, in Windows PowerShell, from the same folder:
 
 ```powershell
 $t = "$env:USERPROFILE\.claude"; New-Item -ItemType Directory -Force "$t\skills", "$t\agents" | Out-Null; Copy-Item .\CLAUDE.md "$t\CLAUDE.md" -Confirm; Copy-Item .\skills\* "$t\skills\" -Recurse; Copy-Item .\agents\*.md "$t\agents\"
@@ -22,7 +28,7 @@ $t = "$env:USERPROFILE\.claude"; New-Item -ItemType Directory -Force "$t\skills"
 
 ## 2. Adapt three things in `CLAUDE.md`
 
-1. **Environment**: operating system, shell (the rules assume Windows PowerShell 5.1 without `&&`), and how the network proxy works, if there is one.
+1. **Environment**: operating system, shell (the rules were written for macOS with zsh; on Windows PowerShell 5.1 adapt them, for example no `&&`), and how the network proxy works, if there is one.
 2. **Data and cost**: the rule that project data may be read in a chat assumes a company-approved Claude account. Check the new employer's policy and change the rule if needed.
 3. **Language**: replies in Romanian, repository files in English. Change if you like.
 
